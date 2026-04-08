@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Changing Food Technologies Shape Cultural Food Norms</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background:
+        linear-gradient(rgba(15,23,42,0.55), rgba(15,23,42,0.82)),
+        url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-inner {
+      max-width: 950px;
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.85rem;
+      color: #7dd3fc;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 5.2rem);
+      line-height: 1.05;
+      margin: 0 0 20px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      font-size: clamp(1rem, 2vw, 1.28rem);
+      color: #dbeafe;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 2px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      border-color: #7dd3fc;
+      color: #e2e8f0;
+      background: rgba(15,23,42,0.22);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(125, 211, 252, 0.12);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #bae6fd;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .section {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 84px 20px;
+    }
+
+    .section-intro {
+      max-width: 800px;
+      margin-bottom: 34px;
+    }
+
+    .section-intro h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      color: white;
+      margin: 0 0 14px;
+    }
+
+    .section-intro p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1.06rem;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      color: white;
+      font-size: 1.28rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: #cbd5e1;
+    }
+
+    .quote {
+      margin-top: 30px;
+      padding: 30px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #172554, #1e293b);
+      border: 1px solid rgba(125, 211, 252, 0.15);
+      color: #e0f2fe;
+      font-size: 1.15rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+    }
+
+    .panel {
+      background: #1e293b;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+
+    .panel h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      color: white;
+      font-size: 1.35rem;
+    }
+
+    .panel p, .panel li {
+      color: #cbd5e1;
+    }
+
+    ul {
+      margin-top: 0;
+    }
+
+    .poll-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+
+    .poll-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .poll-btn.primary {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
+    .poll-btn.secondary {
+      background: transparent;
+      color: #e2e8f0;
+      border: 2px solid #7dd3fc;
+    }
+
+    .poll-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .poll-result {
+      min-height: 56px;
+      font-weight: 700;
+      color: #e0f2fe;
+    }
+
+    .sources {
+      columns: 2;
+      column-gap: 34px;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .sources li {
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+
+    footer {
+      background: #020617;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 28px 20px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .two-col { grid-template-columns: 1fr; }
+      .sources { columns: 1; }
+      .hero { min-height: 88vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="kicker">Knowledge Mobilization Project</div>
+      <h1>How Changing Food Technologies Shape Cultural Food Norms</h1>
+      <p>
+        Food technology is changing more than what people eat. It is reshaping how people think about
+        health, authenticity, and identity in everyday life.
+      </p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#issue">Explore the Topic</a>
+        <a class="btn btn-secondary" href="#sources">See the Sources</a>
+      </div>
+    </div>
+  </section>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#issue">The Issue</a>
+      <a href="#health">Health</a>
+      <a href="#authenticity">Authenticity</a>
+      <a href="#identity">Identity</a>
+      <a href="#benefits">Benefits & Limits</a>
+      <a href="#opinion">Your Opinion</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </nav>
+
+  <section class="section" id="issue">
+    <div class="section-intro">
+      <div class="eyebrow">The Issue</div>
+      <h2>Food is more than survival</h2>
+      <p>
+        Food has always been tied to tradition, memory, religion, family, and belonging.
+        Historically, cultural food norms were shaped by geography and community practices.
+        Today, rapid innovations such as nutrition apps, AI-driven delivery platforms,
+        and lab-grown foods are changing how food is produced, understood, and valued.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80" alt="Prepared meal on a table">
+        <div class="card-body">
+          <h3>Tradition</h3>
+          <p>Food once reflected family customs, religion, geography, and cultural continuity across generations.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Person using digital technology">
+        <div class="card-body">
+          <h3>Technology</h3>
+          <p>Apps, algorithms, delivery systems, and alternative foods now influence choices once guided mainly by culture.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="Shared meal with multiple dishes">
+        <div class="card-body">
+          <h3>The Core Question</h3>
+          <p>Are food technologies improving our relationship with food, or weakening the cultural meanings attached to it?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      Food is no longer shaped only by tradition. It is increasingly shaped by metrics, platforms, and technological systems.
+    </div>
+  </section>
+
+  <section class="section" id="health">
+    <div class="section-intro">
+      <div class="eyebrow">Redefining Health</div>
+      <h2>Eating has become measurable</h2>
+      <p>
+        One of the clearest effects of food technology is the shift from culturally informed eating
+        to data-driven eating. Nutrition apps, wearable devices, and online wellness spaces track
+        calories, macronutrients, hydration, and meal timing, encouraging people to evaluate food
+        through numbers rather than tradition.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80" alt="Phone displaying health tracking">
+        <div class="card-body">
+          <h3>Health as Data</h3>
+          <p>Food choices are increasingly guided by apps and metrics instead of inherited community knowledge.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80" alt="Person using app-based service">
+        <div class="card-body">
+          <h3>Algorithmic Influence</h3>
+          <p>Social media and recommendation systems promote certain diets and body ideals as if they are universally correct.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=80" alt="Healthy meal in bowl">
+        <div class="card-body">
+          <h3>A New Tension</h3>
+          <p>Technology can increase awareness, but it can also reduce eating to optimization rather than enjoyment, culture, or connection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="authenticity">
+    <div class="section-intro">
+      <div class="eyebrow">Challenging Authenticity</div>
+      <h2>What counts as “real” food?</h2>
+      <p>
+        Traditionally, authentic food was linked to natural ingredients, cultural heritage,
+        and long-standing preparation methods. Emerging technologies such as lab-grown meat,
+        highly processed alternatives, and genetically modified foods complicate those ideas.
+        Authenticity is no longer fixed; it is continuously negotiated.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80" alt="Plant-based burger">
+        <div class="card-body">
+          <h3>Innovation</h3>
+          <p>New foods are often promoted as sustainable, ethical, and efficient solutions to global food problems.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1200&q=80" alt="Traditional food preparation">
+        <div class="card-body">
+          <h3>Tradition at Risk</h3>
+          <p>As food becomes industrialized or standardized, its symbolic ties to place, history, and ritual can weaken.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1526318896980-cf78c088247c?auto=format&fit=crop&w=1200&q=80" alt="Different international dishes">
+        <div class="card-body">
+          <h3>Hybrid Food Cultures</h3>
+          <p>Technology and globalization create new culinary mixes, encouraging innovation while also transforming older traditions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="identity">
+    <div class="section-intro">
+      <div class="eyebrow">Shaping Identity</div>
+      <h2>Food choices now signal who we are</h2>
+      <p>
+        Food has always reflected class, culture, and values. In the digital age,
+        that relationship has become even more visible. Diets such as plant-based,
+        organic, or high-protein eating are often used to signal health, ethics,
+        environmental concern, or lifestyle identity.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1461354464878-ad92f492a5a0?auto=format&fit=crop&w=1200&q=80" alt="Person taking a picture of food">
+        <div class="card-body">
+          <h3>Self-Expression</h3>
+          <p>Food choices are displayed online and used as markers of identity, taste, and personal values.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=1200&q=80" alt="Colorful meal plate">
+        <div class="card-body">
+          <h3>Community and Pressure</h3>
+          <p>Digital food communities create connection, but they can also pressure users to conform to wellness trends and ideals.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1498836132478-4b7a6c5da2a7?auto=format&fit=crop&w=1200&q=80" alt="Shared food experience">
+        <div class="card-body">
+          <h3>Who Shapes Identity?</h3>
+          <p>Algorithms, influencers, and corporations do not just reflect identity. They can actively shape it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="benefits">
+    <div class="section-intro">
+      <div class="eyebrow">Benefits and Limitations</div>
+      <h2>Technology offers solutions, but not equally</h2>
+      <p>
+        Food technologies are not purely negative. They can improve food production,
+        sustainability, and access to nutrition. At the same time, they raise questions
+        about inequality, access, and corporate control over food systems.
+      </p>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Potential benefits</h3>
+        <ul>
+          <li>Improved food production efficiency</li>
+          <li>Greater awareness of dietary habits</li>
+          <li>Potential responses to environmental challenges</li>
+          <li>New solutions for food security and sustainability</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Key concerns</h3>
+        <ul>
+          <li>Not all communities have equal access to these technologies</li>
+          <li>Corporate interests influence which innovations become available</li>
+          <li>Cultural and emotional meanings of food can be overshadowed by efficiency</li>
+          <li>Market-driven food systems may reinforce existing inequalities</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="opinion">
+    <div class="section-intro">
+      <div class="eyebrow">Interactive Reflection</div>
+      <h2>What do you think?</h2>
+      <p>
+        This section invites viewers to reflect on their own relationship with food technology,
+        making the research more accessible and engaging for a broader audience.
+      </p>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Would you trust technology to shape your food choices?</h3>
+        <p>Choose the answer that feels closest to your view.</p>
+        <div class="poll-buttons">
+          <button class="poll-btn primary" onclick="showResponse('yes')">Yes, mostly</button>
+          <button class="poll-btn secondary" onclick="showResponse('no')">No, not really</button>
+          <button class="poll-btn secondary" onclick="showResponse('mixed')">It depends</button>
+        </div>
+        <div id="poll-result" class="poll-result"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Key takeaway</h3>
+        <p>
+          Food technology is neither entirely positive nor entirely negative.
+          It creates opportunities for health and sustainability, but it also
+          changes the cultural meanings attached to food. The challenge is finding
+          a balance between innovation and cultural continuity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <div class="section-intro">
+      <div class="eyebrow">Sources</div>
+      <h2>Research behind this project</h2>
+      <p>
+        This website is based on the main academic sources used in the original inquiry essay.
+      </p>
+    </div>
+
+    <div class="panel">
+      <ol class="sources">
+        <li>Asseng, S., et al. (2021). <em>Implications of new technologies for future food supply systems</em>.</li>
+        <li>Belasco, W. (2008). <em>Food: The Key Concepts</em>.</li>
+        <li>Bourdieu, P. (1984). <em>Distinction: A Social Critique of the Judgement of Taste</em>.</li>
+        <li>Fischler, C. (1988). <em>Food, self and identity</em>.</li>
+        <li>Guthman, J. (2008). <em>Neoliberalism and the making of food politics in California</em>.</li>
+        <li>Hartley, J., Ibrus, I., &amp; Ojamaa, M. (2021). <em>Digital food culture, power and everyday life</em>.</li>
+        <li>Rai, M. (2025). <em>Preserving tradition amidst modernity: The hybridity of food cultures</em>.</li>
+        <li>Šostar, M., et al. (2025). <em>Consumer trust in emerging food technologies</em>.</li>
+        <li>Sexton, A. E., Garnett, T., &amp; Lorimer, J. (2019). <em>Framing the future of food: The contested promises of alternative proteins</em>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    Knowledge Mobilization Project | Sebastian Hernandez | McMaster University
+  </footer>
+
+  <script>
+    function showResponse(answer) {
+      const result = document.getElementById('poll-result');
+      if (answer === 'yes') {
+        result.textContent = 'You may value efficiency, personalization, and innovation — but it is still worth asking what cultural meaning could be lost.';
+      } else if (answer === 'no') {
+        result.textContent = 'You may value tradition, autonomy, and cultural continuity — but technology can still offer benefits when used carefully.';
+      } else {
+        result.textContent = 'That balanced view fits the complexity of the issue: food technology can improve food systems while also reshaping food culture.';
+      }
+    }
+  </script>
+
+</body>
+</html>
